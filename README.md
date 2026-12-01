@@ -123,3 +123,4 @@ Changement de version majeure de Fedora (une fois par an environ) :
 sudo dnf system-upgrade download --releasever=<N+1>
 sudo dnf offline reboot
 ```
+- **Licence** : [MIT](LICENSE)
