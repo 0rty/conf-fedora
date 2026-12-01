@@ -47,6 +47,13 @@ test: ## Smoke tests : les outils attendus sont-ils présents ?
 	# contrairement au chargement au démarrage, source-file renvoie une erreur
 	# (code ≠ 0) si une ligne de la conf est invalide → vrai test de syntaxe.
 	check "tmux.conf valide"           "tmux -L test -f /dev/null new-session -d && tmux -L test source-file ~/.tmux.conf; r=\$$?; tmux -L test kill-server; exit \$$r"
+	echo "--- Docker ---"
+	check "docker"                     "command -v docker"
+	check "docker compose (plugin)"    "docker compose version"
+	check "dépôt docker-ce"            "[[ -f /etc/yum.repos.d/docker-ce.repo ]]"
+	check "module tun au boot"         "[[ -f /etc/modules-load.d/tun.conf ]]"
+	# Appartenance au groupe via getent (id ne la voit qu'après reconnexion).
+	check "utilisateur dans le groupe docker" "getent group docker | grep -qw \$$(id -un)"
 	echo
 	if [[ $$fail -eq 0 ]]; then $(call OK,Tous les tests passent ($$pass)); \
 	else $(call ERR,$$fail échec(s) sur $$((pass+fail))); exit 1; fi

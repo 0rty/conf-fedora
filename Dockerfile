@@ -40,6 +40,11 @@ COPY --chown=dev:dev mk/apps.mk mk/
 COPY --chown=dev:dev packages/apps.txt packages/
 RUN make install-apps
 
+# Docker CE : installe le paquet (le service systemd et le groupe ne sont pas
+# testables dans le build, ils sont sautés via la détection /.dockerenv).
+COPY --chown=dev:dev mk/docker-engine.mk mk/
+RUN make install-docker
+
 # Les dotfiles changent souvent → après les installs (longues) : les modifier
 # ne rejoue que les liens et les tests, en quelques secondes.
 COPY --chown=dev:dev mk/dotfiles.mk mk/
