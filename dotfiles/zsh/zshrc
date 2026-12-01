@@ -23,6 +23,7 @@ setopt HIST_IGNORE_ALL_DUPS   # pas de doublons
 setopt HIST_IGNORE_SPACE      # commande précédée d'un espace = pas dans l'historique
 setopt SHARE_HISTORY          # historique partagé entre terminaux
 setopt AUTO_CD                # taper un dossier = cd dedans
+setopt INTERACTIVE_COMMENTS   # # en début de mot = commentaire (comme bash)
 
 # --- Complétion -----------------------------------------------------------------
 autoload -Uz compinit && compinit
