@@ -6,6 +6,9 @@ Le tout piloté par un **Makefile** et testé dans un conteneur Fedora jetable.
 
 Inspiré de [laluka/skillarch](https://github.com/laluka/skillarch) (Arch), adapté à Fedora.
 
+> Projet jumeau : **[pentest-env](https://github.com/0rty/pentest-env)** — l'environnement
+> offensif Kali (conteneurs). conf-fedora installe Docker, pentest-env tourne dessus.
+
 ---
 
 ## Installation sur un nouveau PC
@@ -35,7 +38,8 @@ git config --file ~/.gitconfig.local user.name  "0rty"
 git config --file ~/.gitconfig.local user.email "<ton email>"
 ```
 
-- **Se déconnecter / reconnecter** : zsh devient le shell par défaut à la prochaine session.
+- **Se déconnecter / reconnecter** : zsh devient le shell par défaut, et l'appartenance
+  au groupe `docker` prend effet (plus besoin de `sudo` devant les commandes Docker).
 - Config privée ou propre à une machine (alias perso, variables, tokens) :
   `~/.zshrc.local`, sourcé automatiquement, jamais versionné.
 - Un fichier de config qui existait déjà est conservé en `<fichier>.bak` avant d'être
@@ -51,6 +55,7 @@ make install         # tout : base, shell, apps, dotfiles, puis tests
 make install-base    # dnf (téléchargements parallèles), mise à jour, paquets CLI
 make install-shell   # zsh + plugins + starship, zsh par défaut
 make install-apps    # kitty, neovim, gopls + police JetBrainsMono Nerd Font
+make install-docker  # Docker CE (dépôt officiel) + groupe docker + module tun
 make dotfiles        # (re)crée les liens des configs dans ~
 make test            # smoke tests : tout est-il installé et valide ?
 ```
@@ -80,6 +85,7 @@ mk/common.mk        variables, macros (link, couleurs), garde-fou check-fedora
 mk/base.mk          install-base        ← packages/base.txt
 mk/shell.mk         install-shell       ← packages/shell.txt   (+ starship dans /opt)
 mk/apps.mk          install-apps        ← packages/apps.txt    (+ police)
+mk/docker-engine.mk install-docker      (dépôt Docker CE + groupe docker + tun)
 mk/dotfiles.mk      dotfiles            ← dotfiles/
 mk/test.mk          test
 mk/docker.mk        docker-*            (uniquement sur l'hôte)
