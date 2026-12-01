@@ -8,7 +8,9 @@
 # ?=  valeur par défaut, surchargeable :  make docker-build IMAGE=test
 REPO_DIR  := $(CURDIR)
 PKG_DIR   := $(REPO_DIR)/packages
-DNF       := sudo dnf install -y
+# install_weak_deps=False : ne pas tirer les dépendances "recommandées"
+# (image plus légère). Les 42 tests attrapent un éventuel manque.
+DNF       := sudo dnf install -y --setopt=install_weak_deps=False
 OPT_DIR   := /opt
 
 # curl commun à tous les téléchargements :
