@@ -1,0 +1,13 @@
+# ~/.gitconfig → symlink vers conf-fedora/dotfiles/git/gitconfig
+# L'IDENTITÉ (name/email) n'est PAS ici : elle va dans ~/.gitconfig.local,
+# hors du repo (le repo peut devenir public, ton email non).
+[core]
+	editor = nvim
+[init]
+	defaultBranch = main
+[pull]
+	ff = only          # pas de merge surprise sur un `git pull`
+[diff]
+	colorMoved = default
+[include]
+	path = ~/.gitconfig.local

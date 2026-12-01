@@ -1,0 +1,22 @@
+# Paquets de base — un par ligne, les lignes # et vides sont ignorées.
+# Attention : nom du PAQUET dnf, pas forcément celui de la commande.
+
+# Indispensables
+git
+curl
+wget
+vim-enhanced     # fournit la commande `vim` complète
+tmux
+unzip
+tree
+tar
+iproute          # commandes : ip, ss
+
+# Confort en CLI
+htop
+jq
+ripgrep          # commande : rg
+fd-find          # commande : fd
+bat
+fzf
+trash-cli        # commandes : trash-put, trash-empty...

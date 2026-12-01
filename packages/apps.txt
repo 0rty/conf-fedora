@@ -1,0 +1,8 @@
+# Applications de travail — tout est dans les dépôts officiels Fedora
+kitty            # terminal (splits/onglets intégrés)
+neovim
+wl-clipboard     # presse-papier Wayland (nvim : clipboard=unnamedplus)
+fontconfig       # fc-cache / fc-list, pour la police installée à la main
+golang           # requis par gopls
+gopls            # LSP Go utilisé dans la config nvim
+xz               # tar -J : décompresser les .tar.xz (police)

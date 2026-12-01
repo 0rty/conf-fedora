@@ -1,0 +1,7 @@
+# Shell : zsh + plugins (tous dans les dépôts Fedora, pas besoin d'oh-my-zsh)
+# starship n'est PAS dans les dépôts → installé dans /opt par le Makefile.
+zsh
+zsh-autosuggestions      # suggestions grisées tirées de l'historique
+zsh-syntax-highlighting  # commande en rouge si elle n'existe pas
+fzf                      # Ctrl+R : recherche floue dans l'historique
+eza                      # ls moderne (couleurs, icônes git, arbre)

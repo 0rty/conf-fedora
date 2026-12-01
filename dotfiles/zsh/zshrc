@@ -1,0 +1,57 @@
+# =============================================================================
+#  ~/.zshrc  →  symlink vers conf-fedora/dotfiles/zsh/zshrc
+#  Ne JAMAIS mettre de secret ici (le repo peut devenir public) :
+#  utiliser ~/.zshrc.local, sourcé à la fin et hors du repo.
+# =============================================================================
+
+# Dossier RÉEL de ce fichier (symlink résolu) :
+#   %x = fichier en cours   :A = chemin absolu, liens résolus   :h = dossier
+ZDOTS="${${(%):-%x}:A:h}"          # .../conf-fedora/dotfiles/zsh
+CONF_FEDORA="${ZDOTS:h:h}"          # .../conf-fedora
+
+# --- Environnement ------------------------------------------------------------
+export PATH="$HOME/.local/bin:$PATH"
+export EDITOR="$(command -v nvim || command -v vim)"
+export VISUAL="$EDITOR"
+export PAGER="less"
+
+# --- Historique -----------------------------------------------------------------
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt HIST_IGNORE_ALL_DUPS   # pas de doublons
+setopt HIST_IGNORE_SPACE      # commande précédée d'un espace = pas dans l'historique
+setopt SHARE_HISTORY          # historique partagé entre terminaux
+setopt AUTO_CD                # taper un dossier = cd dedans
+
+# --- Complétion -----------------------------------------------------------------
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select                       # menu navigable aux flèches
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'   # insensible à la casse
+
+# --- Clavier ----------------------------------------------------------------------
+bindkey -e                                                # raccourcis type emacs (Ctrl+A/E...)
+# Flèche haut/bas : cherche dans l'historique ce qui commence par ce qui est tapé
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
+# --- Aliases ----------------------------------------------------------------------
+source "$ZDOTS/aliases.zsh"
+
+# --- Plugins & outils (chargés seulement s'ils sont installés) -------------------
+_src() { [[ -f "$1" ]] && source "$1" }
+_src /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=245"
+# Seulement dans un vrai terminal : sans TTY (docker build, scripts) fzf --zsh plante ("can't change option: zle")
+[[ -t 0 && -t 1 ]] && (( $+commands[fzf] )) && source <(fzf --zsh)  # Ctrl+R, Ctrl+T, Alt+C
+(( $+commands[starship] )) && eval "$(starship init zsh)"  # prompt
+
+# --- Config privée / spécifique à la machine (hors repo) -------------------------
+_src ~/.zshrc.local
+
+# syntax-highlighting doit être chargé EN DERNIER (il "enveloppe" les autres widgets)
+_src /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+unfunction _src
