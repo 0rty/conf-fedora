@@ -13,28 +13,26 @@ Inspiré de [laluka/skillarch](https://github.com/laluka/skillarch) (Arch), adap
 
 ## Installation sur un nouveau PC
 
-Le repo est **privé** : il faut d'abord s'authentifier auprès de GitHub.
-`gh` s'en charge et crée au passage une clé SSH (utile ensuite pour `git push`).
-
 ```bash
 # 1. Outils d'amorçage
-sudo dnf install -y git make gh
+sudo dnf install -y git make
 
-# 2. Connexion GitHub : choisir GitHub.com → SSH → "Generate a new SSH key",
-#    puis valider le code affiché dans le navigateur
-gh auth login
-
-# 3. Récupérer la config et tout installer
-gh repo clone 0rty/conf-fedora ~/conf-fedora
+# 2. Récupérer la config et tout installer
+git clone https://github.com/0rty/conf-fedora.git ~/conf-fedora
 cd ~/conf-fedora
 make install
 ```
+
+> Tu comptes y mettre tes propres modifications ? Commence plutôt par **forker** le dépôt
+> et cloner ton fork. Pour pousser ensuite, authentifie-toi avec `gh`, qui crée au passage
+> une clé SSH : `sudo dnf install -y gh && gh auth login` (GitHub.com → SSH → « Generate a
+> new SSH key »).
 
 ### Après l'installation
 
 ```bash
 # Identité git (volontairement HORS du repo)
-git config --file ~/.gitconfig.local user.name  "0rty"
+git config --file ~/.gitconfig.local user.name  "<ton nom>"
 git config --file ~/.gitconfig.local user.email "<ton email>"
 ```
 
