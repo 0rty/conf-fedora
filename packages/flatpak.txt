@@ -1,0 +1,3 @@
+# Applications Flatpak (installées depuis Flathub) — un app-id par ligne.
+# Pour les apps absentes des dépôts Fedora, mises à jour indépendantes du système.
+md.obsidian.Obsidian     # Obsidian (notes). La config revient via le clone du vault privé.

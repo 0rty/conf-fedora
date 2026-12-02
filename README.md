@@ -55,6 +55,7 @@ make install-shell   # zsh + plugins + starship, zsh par défaut
 make install-apps    # kitty, neovim, gopls + police JetBrainsMono Nerd Font
 make install-vscode  # Visual Studio Code (dépôt Microsoft)
 make install-docker  # Docker CE (dépôt officiel) + groupe docker + module tun
+make install-flatpak # Flatpak + Flathub + apps (Obsidian) ← packages/flatpak.txt
 make dotfiles        # (re)crée les liens des configs dans ~
 make test            # smoke tests : tout est-il installé et valide ?
 ```
@@ -86,6 +87,7 @@ mk/shell.mk         install-shell       ← packages/shell.txt   (+ starship dan
 mk/apps.mk          install-apps        ← packages/apps.txt    (+ police)
 mk/vscode.mk        install-vscode      (dépôt Microsoft + paquet code)
 mk/docker-engine.mk install-docker      (dépôt Docker CE + groupe docker + tun)
+mk/flatpak.mk       install-flatpak     ← packages/flatpak.txt (Flathub : Obsidian…)
 mk/dotfiles.mk      dotfiles            ← dotfiles/
 mk/test.mk          test
 mk/docker.mk        docker-*            (uniquement sur l'hôte)

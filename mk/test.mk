@@ -57,6 +57,12 @@ test: ## Smoke tests : les outils attendus sont-ils présents ?
 	echo "--- VS Code ---"
 	check "code"                       "command -v code"
 	check "dépôt vscode"               "[[ -f /etc/yum.repos.d/vscode.repo ]]"
+	echo "--- Flatpak ---"
+	check "flatpak"                    "command -v flatpak"
+	check "dépôt flathub"              "[[ -n \$$(flatpak remotes | grep -w flathub) ]]"
+	# App installée seulement hors conteneur (sautée dans le build) : la vérif se
+	# court-circuite à "vrai" sous Docker, et teste vraiment sur l'hôte.
+	check "Obsidian (flatpak, hôte)"   "[[ -f /.dockerenv ]] || flatpak info md.obsidian.Obsidian >/dev/null"
 	echo
 	if [[ $$fail -eq 0 ]]; then $(call OK,Tous les tests passent ($$pass)); \
 	else $(call ERR,$$fail échec(s) sur $$((pass+fail))); exit 1; fi

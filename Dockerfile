@@ -49,6 +49,12 @@ RUN make install-vscode
 COPY --chown=dev:dev mk/docker-engine.mk mk/
 RUN make install-docker
 
+# Flatpak : installe flatpak + ajoute Flathub (l'install des apps est sautée dans
+# le conteneur via /.dockerenv ; le build vérifie juste flatpak + le dépôt).
+COPY --chown=dev:dev mk/flatpak.mk mk/
+COPY --chown=dev:dev packages/flatpak.txt packages/
+RUN make install-flatpak
+
 # Les dotfiles changent souvent → après les installs (longues) : les modifier
 # ne rejoue que les liens et les tests, en quelques secondes.
 COPY --chown=dev:dev mk/dotfiles.mk mk/
