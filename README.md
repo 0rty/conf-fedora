@@ -53,6 +53,7 @@ make install         # tout : base, shell, apps, dotfiles, puis tests
 make install-base    # dnf (téléchargements parallèles), mise à jour, paquets CLI
 make install-shell   # zsh + plugins + starship, zsh par défaut
 make install-apps    # kitty, neovim, gopls + police JetBrainsMono Nerd Font
+make install-vscode  # Visual Studio Code (dépôt Microsoft)
 make install-docker  # Docker CE (dépôt officiel) + groupe docker + module tun
 make dotfiles        # (re)crée les liens des configs dans ~
 make test            # smoke tests : tout est-il installé et valide ?
@@ -83,6 +84,7 @@ mk/common.mk        variables, macros (link, couleurs), garde-fou check-fedora
 mk/base.mk          install-base        ← packages/base.txt
 mk/shell.mk         install-shell       ← packages/shell.txt   (+ starship dans /opt)
 mk/apps.mk          install-apps        ← packages/apps.txt    (+ police)
+mk/vscode.mk        install-vscode      (dépôt Microsoft + paquet code)
 mk/docker-engine.mk install-docker      (dépôt Docker CE + groupe docker + tun)
 mk/dotfiles.mk      dotfiles            ← dotfiles/
 mk/test.mk          test

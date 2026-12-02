@@ -40,6 +40,10 @@ COPY --chown=dev:dev mk/apps.mk mk/
 COPY --chown=dev:dev packages/apps.txt packages/
 RUN make install-apps
 
+# VS Code : dépôt tiers Microsoft + paquet `code` (aucune donnée annexe à copier).
+COPY --chown=dev:dev mk/vscode.mk mk/
+RUN make install-vscode
+
 # Docker CE : installe le paquet (le service systemd et le groupe ne sont pas
 # testables dans le build, ils sont sautés via la détection /.dockerenv).
 COPY --chown=dev:dev mk/docker-engine.mk mk/

@@ -32,12 +32,12 @@ help: ## Affiche cette aide
 	  /^##@/                 { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) }' $(MAKEFILE_LIST)
 	echo
 
-install: install-base install-shell install-apps install-docker dotfiles test ## Installe tout + tests
+install: install-base install-shell install-apps install-vscode install-docker dotfiles test ## Installe tout + tests
 
 # --- Modules -------------------------------------------------------------------
 # L'ordre compte : common.mk définit variables et macros utilisées par les autres,
 # et c'est aussi l'ordre d'affichage dans `make help` ($(MAKEFILE_LIST)).
-MODULES := mk/common.mk mk/base.mk mk/shell.mk mk/apps.mk mk/docker-engine.mk \
+MODULES := mk/common.mk mk/base.mk mk/shell.mk mk/apps.mk mk/vscode.mk mk/docker-engine.mk \
            mk/dotfiles.mk mk/test.mk mk/docker.mk
 
 # `include` : erreur si un fichier manque.   `-include` : l'ignore en silence.

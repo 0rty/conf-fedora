@@ -54,6 +54,9 @@ test: ## Smoke tests : les outils attendus sont-ils présents ?
 	check "module tun au boot"         "[[ -f /etc/modules-load.d/tun.conf ]]"
 	# Appartenance au groupe via getent (id ne la voit qu'après reconnexion).
 	check "utilisateur dans le groupe docker" "getent group docker | grep -qw \$$(id -un)"
+	echo "--- VS Code ---"
+	check "code"                       "command -v code"
+	check "dépôt vscode"               "[[ -f /etc/yum.repos.d/vscode.repo ]]"
 	echo
 	if [[ $$fail -eq 0 ]]; then $(call OK,Tous les tests passent ($$pass)); \
 	else $(call ERR,$$fail échec(s) sur $$((pass+fail))); exit 1; fi
